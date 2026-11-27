@@ -41,6 +41,7 @@ function FooterLinkGroup({ links, title }: FooterLinkGroupProps): ReactNode {
  */
 export function SiteFooter(): ReactNode {
   const browseLinks = [
+    { href: "/tools", label: "All tools" },
     { href: "/categories", label: "All categories" },
     { href: "/guides", label: "Guides" },
     { href: "/character-limits", label: "Character limits" },

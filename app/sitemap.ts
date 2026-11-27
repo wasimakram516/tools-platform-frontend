@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { lastModified: catalogUpdated, priority: 1, url: absoluteUrl("/") },
     { lastModified: catalogUpdated, priority: 0.8, url: absoluteUrl("/categories") },
+    { lastModified: catalogUpdated, priority: 0.8, url: absoluteUrl("/tools") },
     ...categoryEntries,
     ...toolEntries,
     { lastModified: latest([latestGuideUpdate(), CHARACTER_LIMITS_CHECKED_ON]), priority: 0.6, url: absoluteUrl("/guides") },
