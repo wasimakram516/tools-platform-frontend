@@ -36,6 +36,27 @@ describe("page metadata", () => {
     expect(metadata.keywords).toEqual(["json"]);
   });
 
+  it("falls back to the site-wide share picture, so no shared page shows without one", () => {
+    const metadata = buildPageMetadata({ description: "Guides.", path: "/guides", title: "Guides" });
+
+    expect(metadata.openGraph?.images).toEqual([expect.objectContaining({ height: 630, url: "/opengraph-image", width: 1200 })]);
+    expect(metadata.twitter?.images).toEqual([expect.objectContaining({ url: "/twitter-image" })]);
+  });
+
+  it("leaves the picture to routes that draw their own, which a named picture would replace", () => {
+    const metadata = buildPageMetadata({ description: "A tool.", hasOwnShareImage: true, path: "/tools/x", title: "X" });
+
+    expect(metadata.openGraph).not.toHaveProperty("images");
+    expect(metadata.twitter).not.toHaveProperty("images");
+  });
+
+  it("marks reading pages as articles with the date they were checked", () => {
+    const article = buildPageMetadata({ description: "A guide.", modifiedTime: "2026-11-14", path: "/guides/x", title: "X", type: "article" });
+
+    expect(article.openGraph).toMatchObject({ modifiedTime: "2026-11-14", type: "article" });
+    expect(buildPageMetadata({ description: "A tool.", modifiedTime: "2026-11-14", path: "/tools/x" }).openGraph).not.toHaveProperty("modifiedTime");
+  });
+
   it("inherits the site title when none is given", () => {
     const metadata = buildPageMetadata({ description: "Home.", path: "/" });
 
@@ -136,6 +157,7 @@ describe("crawler files", () => {
 
     expect(urls).toContain("http://localhost:3000/");
     expect(urls).toContain("http://localhost:3000/categories");
+    expect(urls).toContain("http://localhost:3000/tools");
     expect(urls).toContain("http://localhost:3000/categories/developer-tools");
     // A category that is still planned must stay out of the sitemap, whichever one that is today.
     for (const category of getToolCategories().filter((entry) => entry.status === "planned")) {

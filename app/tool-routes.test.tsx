@@ -240,6 +240,11 @@ describe("registry-backed routes", () => {
         params: Promise.resolve({ toolSlug: "json-formatter" }),
       }),
     ).resolves.toMatchObject({ title: getToolContent("DEV-01")?.seoTitle });
+
+    // Each tool draws its own share picture, so its metadata must not name the site-wide one.
+    const toolMetadata = await generateToolMetadata({ params: Promise.resolve({ toolSlug: "json-formatter" }) });
+
+    expect(toolMetadata.openGraph).not.toHaveProperty("images");
   });
 
   it("renders a reusable recovery state", async () => {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { env } from "@/lib/env";
-import { BRAND_NAME, COMPANY_NAME, COMPANY_URL } from "@/lib/site-config";
+import { BRAND_DESCRIPTOR, BRAND_NAME, COMPANY_NAME, COMPANY_URL } from "@/lib/site-config";
 import type { ToolCategory, ToolDefinition } from "@/types/tool";
 
 export const SITE_NAME = BRAND_NAME;
@@ -21,9 +21,24 @@ export interface BreadcrumbEntry {
 interface PageMetadataInput {
   description: string;
   keywords?: readonly string[];
+  /**
+   * True for routes with their own share picture files, such as tool pages. The site-wide
+   * picture is then left out, because a picture named here would replace the route's own.
+   */
+  hasOwnShareImage?: boolean;
+  /** When an article was last checked (YYYY-MM-DD). Only used with type "article". */
+  modifiedTime?: string;
   path: string;
   title?: string;
+  /** "article" for guides and other reading pages; everything else is a "website". */
+  type?: "article" | "website";
 }
+
+/**
+ * The site-wide share picture, drawn by app/opengraph-image.tsx and app/twitter-image.tsx, for
+ * pages that have no picture of their own.
+ */
+const DEFAULT_SHARE_IMAGE = { alt: `${BRAND_NAME}: ${BRAND_DESCRIPTOR}`, height: 630, width: 1200 };
 
 /**
  * Resolves a site-relative path to an absolute URL on the configured site origin.
@@ -33,14 +48,18 @@ export function absoluteUrl(path: string): string {
 }
 
 /**
- * Builds the metadata every page needs: canonical URL, Open Graph, and Twitter card values.
- * Omit `title` to inherit the site default title.
+ * Builds the metadata every page needs: canonical URL, Open Graph, and Twitter card values,
+ * with the site-wide share picture for pages that have none of their own. Omit `title` to
+ * inherit the site default title.
  */
 export function buildPageMetadata({
   description,
+  hasOwnShareImage = false,
   keywords,
+  modifiedTime,
   path,
   title,
+  type = "website",
 }: PageMetadataInput): Metadata {
   // Shared links show this title without the browser's title template, so the brand is added here.
   const socialTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
@@ -52,13 +71,19 @@ export function buildPageMetadata({
     alternates: { canonical: path },
     openGraph: {
       description,
+      ...(hasOwnShareImage ? {} : { images: [{ ...DEFAULT_SHARE_IMAGE, url: "/opengraph-image" }] }),
       siteName: SITE_NAME,
       title: socialTitle,
       locale: "en_US",
-      type: "website",
       url: path,
+      ...(type === "article" ? { type, ...(modifiedTime ? { modifiedTime } : {}) } : { type }),
     },
-    twitter: { card: "summary_large_image", description, title: socialTitle },
+    twitter: {
+      card: "summary_large_image",
+      description,
+      ...(hasOwnShareImage ? {} : { images: [{ ...DEFAULT_SHARE_IMAGE, url: "/twitter-image" }] }),
+      title: socialTitle,
+    },
   };
 }
 

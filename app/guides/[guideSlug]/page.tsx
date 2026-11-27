@@ -32,7 +32,13 @@ export function generateStaticParams(): Array<{ guideSlug: string }> {
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const guide = getGuideBySlug((await params).guideSlug);
 
-  return guide ? buildPageMetadata({ description: guide.metaDescription, path: guidePath(guide), title: guide.seoTitle }) : {};
+  return guide ? buildPageMetadata({
+        description: guide.metaDescription,
+        modifiedTime: guide.updatedAt,
+        path: guidePath(guide),
+        title: guide.seoTitle,
+        type: "article",
+      }) : {};
 }
 
 /**

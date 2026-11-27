@@ -43,6 +43,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return tool
     ? buildPageMetadata({
         description: content?.metaDescription ?? tool.description,
+        // The route draws a picture for each tool (opengraph-image.tsx and twitter-image.tsx).
+        hasOwnShareImage: true,
         keywords: tool.keywords,
         path: `/tools/${tool.slug}`,
         title: content?.seoTitle ?? tool.name,
