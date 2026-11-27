@@ -85,7 +85,7 @@ export function FileDropZone({ accept, hint, id, label, multiple = false, onFile
 
   return (
     <Box
-      aria-label={`${label}. You can also drop or paste files here.`}
+      // Named by its visible text, so people using voice control can say what they see.
       onClick={() => inputRef.current?.click()}
       onDragLeave={() => setIsDragging(false)}
       onDragOver={(event) => {

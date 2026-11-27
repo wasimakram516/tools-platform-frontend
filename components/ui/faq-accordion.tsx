@@ -65,7 +65,7 @@ function FaqRow({ index, isOpen, item, onToggle }: FaqRowProps): ReactNode {
         <Typography
           aria-hidden="true"
           sx={{
-            color: isOpen ? "primary.main" : "text.disabled",
+            color: isOpen ? "primary.main" : "text.secondary",
             fontFamily: "var(--font-mono), monospace",
             fontSize: "0.85rem",
             fontWeight: 700,

@@ -159,7 +159,7 @@ describe("FileDropZone, the whole area", () => {
 
     renderZone();
 
-    const zone = screen.getByRole("button", { name: /Pick/ });
+    const zone = screen.getByRole("button", { name: /Drop an image here, or click to choose/ });
 
     fireEvent.keyDown(zone, { key: "Enter" });
     fireEvent.keyDown(zone, { key: " " });
