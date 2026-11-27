@@ -16,6 +16,9 @@ export const ABOUT_UPDATED_ISO = "2026-11-13";
 
 export const ABOUT_TITLE = `About ${BRAND_NAME}`;
 
+/** The title in search results and the browser tab, which add the brand after it, so it is not "About" plus the brand twice. */
+export const ABOUT_SEO_TITLE = `Who Makes ${BRAND_NAME} and Why`;
+
 export const ABOUT_DESCRIPTION = `Who makes ${BRAND_NAME}, why it exists, and how its tools keep your text, files, and images on your own device.`;
 
 export const ABOUT_INTRO = `${BRAND_NAME} is a set of free tools for the small jobs that come up every day, built so that what you put into them stays on your device.`;

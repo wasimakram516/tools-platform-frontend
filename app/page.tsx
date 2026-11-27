@@ -72,7 +72,7 @@ export default function HomePage(): ReactNode {
           component="h1"
           sx={{ fontSize: { xs: "0.95rem", md: "1.05rem" }, fontWeight: 700, letterSpacing: "0.02em", mb: 1.5 }}
         >
-          {BRAND_DESCRIPTOR.replace(/\.$/, "")}
+          {BRAND_DESCRIPTOR}
         </Typography>
         <Typography className="rise-in" component="p" variant="h1" sx={{ mx: "auto", maxWidth: 1100, whiteSpace: { md: "nowrap" } }}>
           {firstBeat}{" "}

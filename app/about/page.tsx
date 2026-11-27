@@ -5,12 +5,12 @@ import { InlineLinks } from "@/components/legal/inline-links";
 import { PageFrame } from "@/components/layout/page-frame";
 import { JsonLd } from "@/components/seo/json-ld";
 import { homeCrumb, PageTitle } from "@/components/ui/page-title";
-import { ABOUT_DESCRIPTION, ABOUT_INTRO, ABOUT_SECTIONS, ABOUT_TITLE, ABOUT_UPDATED_ISO } from "@/lib/about-content";
+import { ABOUT_DESCRIPTION, ABOUT_INTRO, ABOUT_SECTIONS, ABOUT_SEO_TITLE, ABOUT_TITLE, ABOUT_UPDATED_ISO } from "@/lib/about-content";
 import { breadcrumbJsonLd, buildPageMetadata, organizationJsonLd, webPageJsonLd } from "@/lib/seo";
 
 const PATH = "/about";
 
-export const metadata: Metadata = buildPageMetadata({ description: ABOUT_DESCRIPTION, path: PATH, title: ABOUT_TITLE });
+export const metadata: Metadata = buildPageMetadata({ description: ABOUT_DESCRIPTION, path: PATH, title: ABOUT_SEO_TITLE });
 
 /**
  * Says who makes the site, why, and how the promise that tool input stays on the device is kept.

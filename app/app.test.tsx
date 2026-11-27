@@ -7,7 +7,7 @@ import { getGuides, guidePath } from "@/lib/guides/guides";
 import { FAQ_ITEMS } from "@/lib/home-content";
 import { CONTACT_URL } from "@/lib/site-config";
 import ErrorPage from "./error";
-import NotFound from "./not-found";
+import NotFound, { metadata as notFoundMetadata } from "./not-found";
 import HomePage, { generateMetadata as generateHomeMetadata } from "./page";
 
 // Rendering the whole home page in jsdom is heavy, so these tests get more time than the default.
@@ -107,6 +107,8 @@ describe("application foundation", () => {
     renderWithTheme(<NotFound />);
 
     expect(screen.getByRole("heading", { name: /page not found/i })).toBeInTheDocument();
+    expect(notFoundMetadata.title).toBe("Page not found");
+    expect(notFoundMetadata.robots).toMatchObject({ index: false });
   });
 
   it("allows retrying after a route error", () => {

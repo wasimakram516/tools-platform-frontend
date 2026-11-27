@@ -1,8 +1,12 @@
 import SearchOffIcon from "@mui/icons-material/SearchOff";
 import { Button, Container, Stack, Typography } from "@mui/material";
 import { NextLink } from "@/components/ui/next-link";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageFrame } from "@/components/layout/page-frame";
+
+/** A missing page names itself in the tab, and is never indexed (Next.js also adds noindex). */
+export const metadata: Metadata = { robots: { follow: true, index: false }, title: "Page not found" };
 
 /**
  * Renders the global not-found state with a route back into the catalog.
