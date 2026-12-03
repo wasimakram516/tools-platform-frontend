@@ -280,4 +280,19 @@ export const VARIANT_EXTRAS: Readonly<Record<string, ToolExtras>> = {
       "It makes a random value only. It does not register the key with any service.",
     ],
   },
+  "IMG-17": {
+    about:
+      "The tool saves your image as a JPG several times at different qualities and keeps the highest quality under your target. 50 KB is small for a photo, so the maximum width matters most: a picture a few hundred pixels wide fits easily, while a full size phone photo has to lose a lot of detail.",
+    example: {
+      input: "A 3 MB phone photo, maximum width 800 pixels, target size 50 KB.",
+      output:
+        "A JPG under 50 KB, 800 pixels wide, saved at the highest quality that fits. The card says which quality was used.",
+      title: "A photo for an application form",
+    },
+    limits: [
+      IMAGE_BATCH_LIMIT,
+      "If an image cannot fit even at the lowest quality, the smallest result is shown with a note, and a smaller width will help.",
+      "Lowering the quality loses detail for good, so keep your original.",
+    ],
+  },
 };

@@ -45,7 +45,7 @@ const DEBOUNCE_MS = 250;
 const DEFAULT_QUALITY = 80;
 const BYTES_PER_KB = 1024;
 const MAX_TARGET_KB = 51_200;
-const TARGET_PRESETS_KB = [100, 200, 500] as const;
+const TARGET_PRESETS_KB = [50, 100, 200, 500] as const;
 const SIZE_MODE_OPTIONS = [
   { label: "Set quality", tooltip: "Choose how much detail to keep", value: "quality" },
   { label: "Target size", tooltip: "Fit each image under a file size", value: "target" },

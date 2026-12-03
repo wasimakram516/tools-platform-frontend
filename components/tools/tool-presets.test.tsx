@@ -100,6 +100,13 @@ describe("tools open with the preset a variant page passes", () => {
     expect(screen.getByRole("slider", { name: new RegExp(`^${slider}:`) })).toBeInTheDocument();
   });
 
+  it("image compressor: the 50 KB target", () => {
+    renderTool(<ImageCompressorTool preset={{ format: "jpeg", sizeMode: "target", targetKb: "50" }} />);
+
+    expect(screen.getByLabelText("Target size (KB)")).toHaveValue(50);
+    expect(screen.getByRole("button", { name: "50 KB" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("QR code generator: a Wi-Fi code", () => {
     renderTool(<QrCodeTool preset={{ kind: "wifi" }} />);
 

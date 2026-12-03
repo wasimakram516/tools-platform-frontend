@@ -24,7 +24,7 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
       },
       {
         answer:
-          "Pick 200 KB or 500 KB, or type any size in kilobytes. Smaller targets need lower quality, so for a very small size such as 20 KB, reduce the width as well.",
+          "Pick 50 KB, 200 KB, or 500 KB, or type any size in kilobytes. Smaller targets need lower quality, so for a very small size such as 20 KB, reduce the width as well. There is also a page set up for 50 KB.",
         question: "Can I compress to 200 KB, 50 KB, or another size?",
       },
       {
@@ -42,7 +42,7 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
     seoTitle: "Compress Image to 100KB Online, Free",
     steps: [
       "Drop your photos onto the page, or choose them from your device.",
-      "The target is already set to 100 KB. Type another size, or pick 200 KB or 500 KB.",
+      "The target is already set to 100 KB. Type another size, or pick 50 KB, 200 KB, or 500 KB.",
       "Each image is saved at the highest quality that fits under the size.",
       "Download one image, or all of them as a zip.",
     ],
@@ -656,6 +656,38 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
       "Choose the characters to use: hex, letters and digits, or URL-safe.",
       "Set the length. 32 hex characters gives 128 bits.",
       "Copy a key, or make up to 50 at once.",
+    ],
+  },
+  "IMG-17": {
+    faqs: [
+      {
+        answer:
+          "Drop the photo here. The tool saves it as a JPG at several qualities and keeps the highest one under 50 KB, then shows the new size. A phone photo is several megabytes, so also set a maximum width such as 800 pixels. A smaller picture needs far less quality lost to fit.",
+        question: "How do I reduce a photo to under 50 KB?",
+      },
+      {
+        answer:
+          "Type 20 in the target size. At 20 KB a full size photo looks blocky, so set the maximum width to a few hundred pixels too. Forms that ask for 20 KB usually want a small passport style photo or a signature, which still looks clear at that size.",
+        question: "Can I compress an image to 20 KB?",
+      },
+      {
+        answer:
+          "Scan or photograph it on plain white paper, crop it close with the Image Resizer, then compress it here. A tightly cropped signature has little detail and fits under 50 KB, or even 20 KB, without looking blurry.",
+        question: "How do I make a signature under 50 KB?",
+      },
+      {
+        answer: "No. The photo is compressed by your own browser on your device, so it never leaves it.",
+        question: "Is my photo uploaded to a server?",
+      },
+    ],
+    metaDescription:
+      "Compress a photo or signature to under 50 KB for an online form, or to 20 KB or any size. Keeps the best quality that fits, and nothing is uploaded.",
+    seoTitle: "Compress Image to 50KB Online, Free",
+    steps: [
+      "Drop your photos onto the page, or choose them from your device.",
+      "The target is already set to 50 KB. Type another size, such as 20.",
+      "For a large photo, set a maximum width such as 800 pixels.",
+      "Download one image, or all of them as a zip.",
     ],
   },
 };

@@ -434,7 +434,7 @@ describe("ImageCompressorTool", () => {
       expect(screen.queryByRole("slider", { name: /Quality/ })).not.toBeInTheDocument();
     });
 
-    it("fills in the size from the 100, 200, and 500 KB presets", async () => {
+    it("fills in the size from the 50, 100, 200, and 500 KB presets", async () => {
       await openTargetMode(sizedProcessor());
 
       fireEvent.click(screen.getByRole("button", { name: "200 KB" }));
@@ -442,6 +442,7 @@ describe("ImageCompressorTool", () => {
       expect(screen.getByLabelText("Target size (KB)")).toHaveValue(200);
       expect(screen.getByRole("button", { name: "200 KB" })).toHaveAttribute("aria-pressed", "true");
       expect(screen.getByRole("button", { name: "100 KB" })).toHaveAttribute("aria-pressed", "false");
+      expect(screen.getByRole("button", { name: "50 KB" })).toHaveAttribute("aria-pressed", "false");
       expect(screen.getByText(/Maximum width below/)).toBeInTheDocument();
     });
 

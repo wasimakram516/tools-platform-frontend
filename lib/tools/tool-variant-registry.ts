@@ -350,4 +350,21 @@ export const VARIANT_DEFINITIONS: readonly ToolDefinition[] = [
     icon: "password",
     variant: { baseToolId: "GEN-01", preset: { mode: "token" } },
   },
+  {
+    id: "IMG-17",
+    slug: "compress-image-to-50kb",
+    name: "Compress Image to 50 KB",
+    shortDescription: "Shrink a photo or signature under 50 KB for a form.",
+    description:
+      "Fit a photo, scanned signature, or document under 50 KB, or 20 KB or any size you type, for an application form or portal with a strict limit. It keeps the highest quality that fits, and nothing is uploaded.",
+    categoryId: "image",
+    keywords: ["compress image to 50kb", "reduce photo size to 50kb", "compress jpeg to 50kb", "compress image to 20kb", "signature under 50kb", "photo under 50kb"],
+    searchTerms: ["50kb", "20kb", "30kb", "kb", "form", "upload", "limit", "application", "signature", "passport", "photo", "compress", "reduce", "size"],
+    processingMode: "browser",
+    status: "available",
+    relatedToolIds: ["IMG-01", "IMG-16", "IMG-02"],
+    updatedAt: "2026-12-04",
+    icon: "imageCompress",
+    variant: { baseToolId: "IMG-01", preset: { format: "jpeg", sizeMode: "target", targetKb: "50" } },
+  },
 ];
