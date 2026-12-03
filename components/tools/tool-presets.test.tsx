@@ -90,6 +90,16 @@ describe("tools open with the preset a variant page passes", () => {
     expect(screen.getByRole("button", { name: "Passphrase" })).toHaveAttribute("aria-pressed", "true");
   });
 
+  it.each([
+    ["pin", "PIN", "Digits"],
+    ["token", "Token", "Length"],
+  ])("password generator: the %s mode", (mode, button, slider) => {
+    renderTool(<PasswordGeneratorTool preset={{ mode }} />);
+
+    expect(screen.getByRole("button", { name: button })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("slider", { name: new RegExp(`^${slider}:`) })).toBeInTheDocument();
+  });
+
   it("QR code generator: a Wi-Fi code", () => {
     renderTool(<QrCodeTool preset={{ kind: "wifi" }} />);
 

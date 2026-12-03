@@ -594,4 +594,68 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
       "Use the coin section to flip one coin or many.",
     ],
   },
+  "GEN-21": {
+    faqs: [
+      {
+        answer:
+          "A 4 digit PIN has 10,000 possible values and a 6 digit PIN has 1,000,000, so each extra digit makes it ten times harder to guess. Use 6 digits where you can.",
+        question: "How many combinations does a 4 or 6 digit PIN have?",
+      },
+      {
+        answer:
+          "People pick birthdays, years, and patterns such as 1234 and 0000, so those are the first ones tried. A random PIN has no link to you. With Avoid easy patterns on, PINs with every digit the same, or a straight run up or down such as 1234 or 9876, are left out.",
+        question: "Why use a random PIN instead of choosing one?",
+      },
+      {
+        answer:
+          "Because a PIN is short, and the rating compares it with passwords, which can be guessed at great speed by a computer. A PIN is safe where the phone, card, or lock blocks you after a few wrong tries, which is how PINs are meant to be used. Do not use a PIN as a password for a website.",
+        question: "Why is my PIN rated weak?",
+      },
+      {
+        answer:
+          "No. It is made by your browser's secure random generator on your device, and it is not saved, sent, or logged.",
+        question: "Is my PIN sent or saved anywhere?",
+      },
+    ],
+    metaDescription:
+      "Generate a random 4 or 6 digit PIN, or any length from 3 to 12 digits, with easy patterns such as 1234 and 1111 left out. Made on your device, never sent.",
+    seoTitle: "PIN Generator: Random 4 and 6 Digit PINs",
+    steps: [
+      "Choose how many digits, six to start with.",
+      "Leave Avoid easy patterns on to skip PINs such as 1111 and 1234.",
+      "Copy the PIN you like. A new set is made each time you change a setting.",
+    ],
+  },
+  "GEN-22": {
+    faqs: [
+      {
+        answer:
+          "Aim for at least 128 bits of randomness. That is 32 hex characters, or 22 letters and digits, or 22 URL-safe characters. Longer keys cost nothing, so 32 to 64 characters is a common choice.",
+        question: "How long should an API key be?",
+      },
+      {
+        answer:
+          "Hex uses 0 to 9 and a to f and works anywhere. Letters and digits gives more strength per character, with no symbols to escape. URL-safe adds - and _, and can go into a link or header unchanged.",
+        question: "Which characters should I use?",
+      },
+      {
+        answer:
+          "It makes the random value only. Save it in your server's settings or a secrets manager, not in your code, and store a hash of it if you check keys that users send you. Use a new key for each app or person so one can be revoked alone.",
+        question: "What do I do with the key after generating it?",
+      },
+      {
+        answer:
+          "Yes. Each character comes from your browser's secure random generator, the same source used for encryption keys, and the key is not sent or saved anywhere.",
+        question: "Is a key made in the browser secure?",
+      },
+    ],
+    metaDescription:
+      "Generate random API keys, tokens, and secret keys in hex, letters and digits, or URL-safe characters, 8 to 256 long. Made on your device and never sent.",
+    seoTitle: "API Key Generator: Random Secret Keys",
+    steps: [
+      "Choose the characters to use: hex, letters and digits, or URL-safe.",
+      "Set the length. 32 hex characters gives 128 bits.",
+      "Copy a key, or make up to 50 at once.",
+    ],
+  },
 };

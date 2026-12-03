@@ -254,4 +254,30 @@ export const VARIANT_EXTRAS: Readonly<Record<string, ToolExtras>> = {
     },
     limits: ["Up to 100 dice of 2 to 1,000 sides, and up to 1,000 coins, at a time.", NOT_A_CERTIFIED_DRAW],
   },
+  "GEN-21": {
+    about:
+      "Each digit is picked from 0 to 9 with your browser's secure random generator, so every PIN of that length is equally likely. With Avoid easy patterns on, a PIN with every digit the same or a straight run up or down is thrown away and drawn again.",
+    example: {
+      input: "6 digits, Avoid easy patterns on.",
+      output: "Something like 507318. Yours is different each time and is never stored or sent.",
+      title: "A six digit PIN",
+    },
+    limits: [
+      "PINs can have 3 to 12 digits, and up to 50 can be made at once.",
+      "The strength rating compares a PIN with passwords, so short PINs show as weak. They are meant for devices that lock after a few wrong tries.",
+    ],
+  },
+  "GEN-22": {
+    about:
+      "Each character is picked with your browser's secure random generator from the set you chose: 16 hex characters, 62 letters and digits, or 64 URL-safe characters. The strength shown is the length times the bits each character adds, so 32 hex characters give 128 bits.",
+    example: {
+      input: "Hex, 32 characters.",
+      output: "Something like 9f2c4e7a1b8d03f6c5e29a7d4b1f8e06, about 128 bits. Yours is different each time and is never stored or sent.",
+      title: "A 128 bit hex key",
+    },
+    limits: [
+      "Keys can be 8 to 256 characters long, and up to 50 can be made at once.",
+      "It makes a random value only. It does not register the key with any service.",
+    ],
+  },
 };
