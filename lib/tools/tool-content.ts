@@ -831,6 +831,16 @@ const BASE_TOOL_CONTENT: Readonly<Record<string, ToolContent>> = {
       },
       {
         answer:
+          "A word is any group of characters between spaces or line breaks that has at least one letter or digit, so a hyphenated word such as well-known counts once and a lone dash is not counted. Word and Google Docs follow similar rules, but can differ slightly for numbers and symbols.",
+        question: "What counts as a word?",
+      },
+      {
+        answer:
+          "About 4 minutes 12 seconds to read at an average 238 words a minute, and about 7 minutes 42 seconds to say aloud at 130 words a minute. Paste your own text to see the estimate for its length.",
+        question: "How long does 1,000 words take to read or say?",
+      },
+      {
+        answer:
           "The most used words table lists the words you repeat most. Turn on the option to ignore common words such as the, and, and of to see the meaningful ones.",
         question: "Can I see which words I use most?",
       },
@@ -841,8 +851,8 @@ const BASE_TOOL_CONTENT: Readonly<Record<string, ToolContent>> = {
       },
     ],
     metaDescription:
-      "Free word counter: count words, characters, sentences, and paragraphs, see reading time, and find your most used words. Your text stays in your browser.",
-    seoTitle: "Word Counter: Count Words and Reading Time",
+      "Free word counter: get a word count as you type, plus characters, sentences, paragraphs, reading time, and your most used words. Text stays on your device.",
+    seoTitle: "Word Counter: Word Count and Reading Time",
     steps: [
       "Type or paste your text into the box.",
       "Read the counts, which update as you type.",
@@ -855,6 +865,11 @@ const BASE_TOOL_CONTENT: Readonly<Record<string, ToolContent>> = {
         answer:
           "Paste your text and read the Characters figure, which includes spaces. A separate figure shows the count without spaces.",
         question: "How do I count characters with and without spaces?",
+      },
+      {
+        answer:
+          "Every letter, digit, space, punctuation mark, and symbol counts as one character, and so does a line break. An emoji or an accented letter also counts once, even though it takes several bytes. The count without spaces leaves out spaces, tabs, and line breaks.",
+        question: "What counts as a character?",
       },
       {
         answer:
@@ -873,8 +888,8 @@ const BASE_TOOL_CONTENT: Readonly<Record<string, ToolContent>> = {
       },
     ],
     metaDescription:
-      "Free character counter with and without spaces. Check limits for X, SMS, Instagram, LinkedIn, YouTube titles, page titles, and meta descriptions.",
-    seoTitle: "Character Counter with Platform Limits",
+      "Free character counter: get a character count with and without spaces as you type, and check limits for X, SMS, Instagram, LinkedIn, and meta descriptions.",
+    seoTitle: "Character Counter, With and Without Spaces",
     steps: [
       "Type or paste your text.",
       "Read the character count, with and without spaces.",

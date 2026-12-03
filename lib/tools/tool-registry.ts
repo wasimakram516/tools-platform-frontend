@@ -515,13 +515,13 @@ const BASE_TOOL_DEFINITIONS = [
     description:
       "Count words, characters, sentences, paragraphs, and lines as you write, then see your most used words, average word and sentence length, and estimated reading and speaking time.",
     categoryId: "text",
-    keywords: ["word counter", "count words", "word count", "how many words", "sentence counter", "keyword density", "reading time"],
+    keywords: ["word counter", "word count", "count words", "word count checker", "how many words", "sentence counter", "keyword density", "reading time"],
     searchTerms: ["word", "words", "count", "essay", "length", "limit", "reading", "paragraph", "sentence", "article"],
     processingMode: "browser",
     status: "available",
     featured: true,
     relatedToolIds: ["TXT-02", "TXT-03", "TXT-08"],
-    updatedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     icon: "wordCount",
   },
   {
@@ -537,7 +537,7 @@ const BASE_TOOL_DEFINITIONS = [
     processingMode: "browser",
     status: "available",
     relatedToolIds: ["TXT-01", "TXT-03", "TXT-07"],
-    updatedAt: "2026-10-12",
+    updatedAt: "2026-12-03",
     icon: "characterCount",
   },
   {
