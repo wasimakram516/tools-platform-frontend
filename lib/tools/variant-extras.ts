@@ -200,8 +200,8 @@ export const VARIANT_EXTRAS: Readonly<Record<string, ToolExtras>> = {
     about:
       "Each word is picked from the EFF short word list of 1,296 words with your browser's secure random generator, so every word is equally likely and there is no pattern to guess. A strength estimate is shown for each passphrase.",
     example: {
-      input: "5 words, separated by dashes.",
-      output: "A different passphrase each time, in the form word-word-word-word-word, which is never stored or sent.",
+      input: "5 words, separated by dashes, with capitals.",
+      output: "Something like Tiger-Cabin-Lemon-Drum-Wagon, rated Fair at about 52 bits. Yours is different each time and is never stored or sent.",
       title: "Five random words",
     },
     limits: [

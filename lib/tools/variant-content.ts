@@ -429,13 +429,23 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
     faqs: [
       {
         answer:
-          "It can be, and it is easier to type and remember. What matters is how it is chosen: words picked at random from a long list are strong, while a phrase you think up, such as a song lyric, is not.",
+          "A passphrase is a password made of several random words, such as tiger-cabin-lemon-drum-wagon. It is longer than a usual password but much easier to type and remember. That one is only an example, so make your own here rather than using it.",
+        question: "What is a passphrase, and what does one look like?",
+      },
+      {
+        answer:
+          "It can be. Five random words from this list give about 52 bits of strength, about the same as a random 8 character password of letters, digits, and symbols, and they are far easier to type. What matters is how it is chosen: words picked at random from a long list are strong, while a phrase you think up, such as a song lyric, is not.",
         question: "Is a passphrase safer than a password?",
       },
       {
         answer:
-          "Each word comes from a list of 1,296, so each adds about 10.3 bits of strength. Five words give about 52 bits and six about 62. Use six or more for anything important, such as a password manager's main password.",
+          "Each word comes from a list of 1,296, so each adds about 10.3 bits of strength. Four words give about 41 bits, five about 52, six about 62, and seven about 72. Adding a number adds about 6.6 more. Use six or more words for anything important, such as a password manager's main password.",
         question: "How many words should a passphrase have?",
+      },
+      {
+        answer:
+          "You can, but words you choose yourself, such as names, places, or a favourite quote, are much easier to guess than words picked at random. For a strong password made from words, let the generator pick them, then add capitals or a number if a site asks for them.",
+        question: "Can I make a password from my own words?",
       },
       {
         answer:
@@ -449,8 +459,8 @@ export const VARIANT_CONTENT: Readonly<Record<string, ToolContent>> = {
       },
     ],
     metaDescription:
-      "Make random word passphrases that are easy to type and hard to guess. Choose the word count, separator, capitals, and a number. Made on your device.",
-    seoTitle: "Passphrase Generator: Random Word Passwords",
+      "Generate a passphrase: a strong password made of random words that is easy to type and remember. Pick 3 to 12 words, a separator, capitals, and a number.",
+    seoTitle: "Passphrase Generator: Passwords From Words",
     steps: [
       "Choose how many words, five to start with.",
       "Pick a separator, and add capitals or a number if a site asks for them.",
