@@ -113,14 +113,15 @@ describe("generatePassphrases", () => {
   const PHRASE = { capitalize: false, includeNumber: false, separator: "-", words: 4 };
 
   it("joins random words from the list", () => {
-    const result = generatePassphrases(PHRASE, 20);
+    // A space, because one listed word (yo-yo) has a dash in it and would split in two.
+    const result = generatePassphrases({ ...PHRASE, separator: " " }, 20);
 
     if (!result.ok) {
       throw new Error(result.message);
     }
 
     for (const phrase of result.values) {
-      const words = phrase.split("-");
+      const words = phrase.split(" ");
 
       expect(words).toHaveLength(4);
       expect(words.every((word) => PASSPHRASE_WORDS.includes(word))).toBe(true);
