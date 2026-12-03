@@ -11,6 +11,7 @@ import ToolPage, {
   generateStaticParams as generateToolParams,
 } from "@/app/tools/[toolSlug]/page";
 import { AppThemeProvider } from "@/components/providers/app-theme-provider";
+import { getCategoryContent } from "@/lib/tools/category-content";
 import { getToolContent } from "@/lib/tools/tool-content";
 import { RouteError } from "@/components/states/route-error";
 import {
@@ -53,6 +54,32 @@ describe("registry-backed routes", () => {
 
     expect(toolLinks).toHaveLength(getToolsByCategory("developer").length);
     expect(screen.queryByText("Planned")).not.toBeInTheDocument();
+  });
+
+  it("explains a category and answers its questions, with FAQ structured data", async () => {
+    const page = await CategoryPage({ params: Promise.resolve({ categorySlug: "web-and-seo-tools" }) });
+    const content = getCategoryContent("seo");
+
+    const { container } = render(<AppThemeProvider>{page}</AppThemeProvider>);
+
+    // Only the first letter is lowered, so the abbreviation keeps its capitals.
+    expect(screen.getByRole("heading", { level: 2, name: "About these web and SEO tools" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Questions about web and SEO tools" })).toBeInTheDocument();
+    expect(screen.getByText(content?.faqs[0]?.question ?? "")).toBeInTheDocument();
+
+    const faqData = Array.from(container.querySelectorAll('script[type="application/ld+json"]'))
+      .flatMap((script) => JSON.parse(script.textContent ?? "[]") as { "@type": string; mainEntity?: unknown[] }[])
+      .find((entry) => entry["@type"] === "FAQPage");
+
+    expect(faqData?.mainEntity).toHaveLength(content?.faqs.length ?? -1);
+  });
+
+  it("links a category to a deeper reference when it has one", async () => {
+    const page = await CategoryPage({ params: Promise.resolve({ categorySlug: "text-tools" }) });
+
+    renderRoute(page);
+
+    expect(screen.getByRole("link", { name: "Character limits for social posts and search results" })).toHaveAttribute("href", "/character-limits");
   });
 
   it("renders the categories hub with live and planned categories", () => {
@@ -234,7 +261,7 @@ describe("registry-backed routes", () => {
       generateCategoryMetadata({
         params: Promise.resolve({ categorySlug: "developer-tools" }),
       }),
-    ).resolves.toMatchObject({ title: "Developer tools" });
+    ).resolves.toMatchObject({ title: getCategoryContent("developer")?.seoTitle });
     await expect(
       generateToolMetadata({
         params: Promise.resolve({ toolSlug: "json-formatter" }),

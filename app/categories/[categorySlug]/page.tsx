@@ -2,6 +2,7 @@ import { Container, Stack } from "@mui/material";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { CategoryGuide } from "@/components/categories/category-guide";
 import { PageFrame } from "@/components/layout/page-frame";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CardGrid } from "@/components/ui/card-grid";
@@ -9,7 +10,7 @@ import { HiddenHeading } from "@/components/ui/hidden-heading";
 import { categoriesCrumb, homeCrumb, PageTitle } from "@/components/ui/page-title";
 import { ToolCard } from "@/components/ui/tool-card";
 import { ToolIcon } from "@/components/ui/tool-icon";
-import { breadcrumbJsonLd, buildPageMetadata, toolListJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd, toolListJsonLd } from "@/lib/seo";
 import { getCategoryContent } from "@/lib/tools/category-content";
 import {
   getAvailableToolCategories,
@@ -19,6 +20,13 @@ import {
 
 interface CategoryPageProps {
   params: Promise<{ categorySlug: string }>;
+}
+
+/**
+ * Lowers only the first letter, so a name reads naturally mid-sentence and "SEO" stays upper case.
+ */
+function lowerFirst(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
 /**
@@ -34,12 +42,13 @@ export function generateStaticParams(): Array<{ categorySlug: string }> {
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { categorySlug } = await params;
   const category = getToolCategoryBySlug(categorySlug);
+  const content = category ? getCategoryContent(category.id) : undefined;
 
   return category
     ? buildPageMetadata({
-        description: getCategoryContent(category.id)?.metaDescription ?? category.description,
+        description: content?.metaDescription ?? category.description,
         path: `/categories/${category.slug}`,
-        title: category.name,
+        title: content?.seoTitle ?? category.name,
       })
     : {};
 }
@@ -68,6 +77,7 @@ export default async function CategoryPage({ params }: CategoryPageProps): Promi
             { name: category.name, path: `/categories/${category.slug}` },
           ]),
           toolListJsonLd(category, tools),
+          ...(content ? [faqJsonLd(content.faqs)] : []),
         ]}
       />
       <Container maxWidth="xl" sx={{ py: { xs: 5, md: 7 } }}>
@@ -88,6 +98,7 @@ export default async function CategoryPage({ params }: CategoryPageProps): Promi
               <ToolCard key={tool.id} tool={tool} />
             ))}
           </CardGrid>
+          {content ? <CategoryGuide categoryName={lowerFirst(category.name)} content={content} /> : null}
         </Stack>
       </Container>
     </PageFrame>
