@@ -9,6 +9,7 @@ import DataArrayIcon from "@mui/icons-material/DataArray";
 import NumbersIcon from "@mui/icons-material/Numbers";
 import StraightenIcon from "@mui/icons-material/Straighten";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
+import AlarmOutlinedIcon from "@mui/icons-material/AlarmOutlined";
 import CasinoIcon from "@mui/icons-material/Casino";
 import CakeOutlinedIcon from "@mui/icons-material/CakeOutlined";
 import DateRangeIcon from "@mui/icons-material/DateRange";
@@ -66,6 +67,7 @@ const TOOL_ICONS = {
   jwt: KeyIcon,
   hash: FingerprintIcon,
   regex: FindInPageOutlinedIcon,
+  cron: AlarmOutlinedIcon,
   age: CakeOutlinedIcon,
   dateDifference: DateRangeIcon,
   dateMath: EventRepeatIcon,

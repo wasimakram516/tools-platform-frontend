@@ -519,6 +519,44 @@ const BASE_TOOL_CONTENT: Readonly<Record<string, ToolContent>> = {
       "Optionally type a replacement to preview the changed text, then copy the matches or the result.",
     ],
   },
+  "DEV-09": {
+    faqs: [
+      {
+        answer:
+          "From left to right: minute (0 to 59), hour (0 to 23), day of the month (1 to 31), month (1 to 12, or JAN to DEC), and day of the week (0 to 7, or SUN to SAT, where 0 and 7 are both Sunday). A * means every value, so * * * * * runs every minute.",
+        question: "What do the five fields of a cron expression mean?",
+      },
+      {
+        answer:
+          "A * is every value, a comma lists values (1,15), a dash gives a range (1-5), and a slash sets a step (*/15 is every 15th minute from 0). They combine, so 0-20/5 in the minute field means minutes 0, 5, 10, 15, and 20.",
+        question: "What do *, commas, dashes, and slashes mean in cron?",
+      },
+      {
+        answer:
+          "When both the day of the month and the day of the week are set, cron runs on days that match either one. 0 0 13 * 5 runs on every 13th and on every Friday, not only on Friday the 13th. If either field starts with *, both have to match. The description here follows the same rule.",
+        question: "Why does my cron job run on more days than I expected?",
+      },
+      {
+        answer:
+          "Cron uses the time zone of the machine or service that runs it. GitHub Actions and most cloud schedulers use UTC, while a crontab on a server uses that server's zone. Switch between UTC and My time zone to see the run times both ways.",
+        question: "Which time zone does cron use?",
+      },
+      {
+        answer:
+          "No. It reads the standard five fields used by Linux cron, GitHub Actions, Kubernetes CronJobs, and most hosting schedulers. Quartz, Spring, and AWS add a seconds field and symbols such as ?, L, W, and #, and the tool says so when it sees them.",
+        question: "Does it support seconds or Quartz cron?",
+      },
+    ],
+    metaDescription:
+      "Paste a cron expression to see it explained in plain English, with the next run times in UTC or your time zone. Free, instant, and runs in your browser.",
+    seoTitle: "Cron Expression Parser: Cron in Plain English",
+    steps: [
+      "Type a cron expression, or choose a common schedule to start from.",
+      "Read the plain English description of when it runs.",
+      "Choose UTC or your own time zone, and check the next run times.",
+      "Change any field and the description and times update as you type.",
+    ],
+  },
   "CAL-01": {
     faqs: [
       {

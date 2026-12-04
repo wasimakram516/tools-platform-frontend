@@ -271,6 +271,21 @@ const BASE_TOOL_EXTRAS: Readonly<Record<string, ToolExtras>> = {
       label: "SHA-1 vs SHA-256 vs SHA-512: sizes, security, and what not to use a hash for",
     },
   },
+  "DEV-09": {
+    about:
+      "The expression is read field by field in your browser. Each field becomes the minutes, hours, days, and months it allows, and the tool walks forward through the calendar from the current minute to find the next matching times, using the same rule for the two day fields as Linux cron.",
+    example: {
+      input: "0 9 * * 1-5",
+      output: "At 09:00 on Monday through Friday. The next runs are listed one per line, such as Mon, 7 Dec 2026, 09:00 UTC, then the same time each weekday.",
+      title: "A job every weekday morning",
+    },
+    limits: [
+      "It reads standard five-field cron. A seconds or year field, and Quartz symbols such as ?, L, W, and #, are not supported.",
+      "Run times are searched up to eight years ahead, so a date that never exists, such as 30 February, shows as never running.",
+      "In your own time zone, a time skipped by a daylight saving change is not listed, and a time that happens twice is listed once. Cron services differ here.",
+      "Up to 20 run times can be shown at once.",
+    ],
+  },
   "DEV-07": {
     about:
       "Your pattern is compiled with your browser's own JavaScript regular expression engine and run over the text in a background worker. Every match is listed with its position and groups, and the worker is stopped if a pattern runs longer than two seconds.",
